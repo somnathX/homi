@@ -2,10 +2,15 @@
 
 The working design document kept while building Homi: decisions, data model, prompts and phases. For installing and using Homi, see the [README](../README.md).
 
+| The new tab | An ask, opened |
+|---|---|
+| ![Homi's new tab, light](screenshots/homi-light.png) | ![An ask opened with next step and actions](screenshots/homi-detail.png) |
+| ![Homi's new tab, dark](screenshots/homi-dark.png) | <sub>All screenshots use the built-in demo data (`src/lib/demo.ts`); every name in them is made up. Retake them after UI changes: `npm run dev`, open the page with the helper stopped, 1440×900 at 2×.</sub> |
+
 
 > Named after **Homi J. Bhabha**, the physicist who founded India's nuclear programme and built its institutions from scratch. Homi brings the same idea to your workday: turn a lot of scattered energy into something focused and useful.
 
-Homi is a Chrome new-tab page that works as a **personal technical chief of staff**. Every new tab shows:
+Homi is a Chrome new-tab page that works as a **personal chief of staff**. Every new tab shows:
 - a **recap** of where things stand: who needs you, how each workstream is going, and what to do today, written from your own recap prompt
 - what's waiting on you across **Slack, Microsoft Teams, Gmail, Google Calendar, Notion, Google Drive, Linear and GitLab**
 - your meetings, each with one-click **prep** and **RSVP**
