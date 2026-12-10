@@ -1,0 +1,47 @@
+{
+  "name": "homi",
+  "private": true,
+  "version": "0.14.0",
+  "description": "A Chrome new-tab chief of staff: what is waiting on you across Slack, Gmail, Calendar, Linear, Notion, Teams and GitLab, read by Claude Code on your own Mac.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "os": [
+    "darwin"
+  ],
+  "scripts": {
+    "setup": "sh install.sh",
+    "uninstall": "sh install.sh uninstall",
+    "token": "node helper/homi.js token",
+    "dev": "vite --port 4850",
+    "build": "tsc --noEmit && vite build",
+    "test": "node helper/test.js",
+    "restart": "launchctl kickstart -k gui/$(id -u)/com.homi.helper"
+  },
+  "dependencies": {
+    "@fontsource-variable/inter": "^5.3.0",
+    "@phosphor-icons/react": "^2.1.10",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.1.1",
+    "kokoro-js": "^1.2.1",
+    "radix-ui": "^1.8.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.7.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "tw-animate-css": "^1.4.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.8"
+  }
+}

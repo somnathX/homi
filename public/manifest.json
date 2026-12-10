@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "Homi",
+  "version": "0.14.0",
+  "description": "Your chief of staff on every new tab: what's waiting on you, today's plan, todos and chat.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA1I4K4FZclkk5j/mO1KL+KgeIBfduRMYIaudxfVzIxm8PsJG2WOaVBOPuh+s0vF3J7gv9KQEMjQ+KSah18DBXyfy78m+jd9R4zIYmGI0WynUoS1HGToMgAS/rjduEYWtgks/I2gUN3+psBkEH3decccB3KA+KqyI5C7MS3lACkWKdRBOnNmvNtG9AhCqjASHylKQNyN4k4oBLEeoK7LPvbeAaOCBpX7oMhO1+Qfi61ihpa4AE0IGjzTR4WXH2x+FasIFsIzXiIn2t3r2c+jzKYdiUfO+aUKFLrL5T6EVzTrk18wFU/z7/3aOdTJDi6ElcInzD12M5ABUtqh/sfbTz7QIDAQAB",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "chrome_url_overrides": { "newtab": "newtab.html" },
+  "permissions": ["storage", "favicon"],
+  "host_permissions": ["http://127.0.0.1:4848/*"]
+}

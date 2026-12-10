@@ -1,0 +1,296 @@
+/* ============================================================================================
+   Homi design system. This is the ONE place that defines how Homi looks.
+   Colours, radii, borders and shadows follow the Ask frontend design system
+   (stone palette, warm page, hairline borders, 8/12/16/24 radii).
+   1. Tokens      colours for light and dark (CSS variables)
+   2. Theme       maps tokens to Tailwind utilities (bg-*, text-*, border-*), fonts, radius
+   3. Base        page defaults, focus ring, selection
+   4. Type scale  t-display 22 · t-title · t-lead · t-body · t-small · t-meta  (use these, not ad-hoc sizes)
+   5. Components  shared pieces: link, field, seg (segmented control), tabs, row list, quiet box, spinner
+   Rules: one typeface (Inter); nothing smaller than 12px; colour for status (tags), kind (section icons) and links;
+          cards carry the Ask ambient shadow; icons only on icon buttons.
+   ============================================================================================ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ---------- 1. Tokens (Ask DS v2 stone palette) ---------- */
+:root {
+  /* surfaces. canvas = page (#fbf9f7). background = card white. card/popover = menus. */
+  --background: #ffffff;
+  --rail: #f7f5f3;
+  --canvas: #fbf9f7;
+  --card: #ffffff;
+  --popover: #ffffff;
+  /* ink/state #7d6955 washed over the surface: quiet fills and hover */
+  --muted: color-mix(in srgb, #7d6955 9%, transparent);
+  --accent: color-mix(in srgb, #7d6955 9%, transparent);
+  --secondary: color-mix(in srgb, #7d6955 9%, transparent);
+
+  /* text */
+  --foreground: #1d1c1b;
+  --subtle: #4a4744;
+  --muted-foreground: #777370;
+  --faint: #8c8680; /* ~3.6:1 on white: meta text, placeholders */
+  --card-foreground: var(--foreground); --popover-foreground: var(--foreground);
+  --secondary-foreground: var(--foreground); --accent-foreground: var(--foreground);
+
+  /* lines: warm ink at 15% / 20%, same compositing Ask uses for border and input */
+  --border: color-mix(in srgb, #2b1e08 15%, transparent);
+  --input: color-mix(in srgb, #2b1e08 20%, transparent);
+  --ring: #1d1c1b;
+  --scrim: rgb(9 9 11 / 0.3);
+
+  /* ink button */
+  --primary: #1d1c1b; --primary-foreground: #fcfcfc;
+
+  /* links and "Homi is working": Ask hyperlink blue. */
+  --brand: #0f63ff; --brand-ink: #0c52d4; --brand-soft: #e8f0ff; --brand-line: color-mix(in srgb, #0f63ff 40%, transparent);
+
+  /* status. Fills stay the light-mode values in both schemes so dots stay visible.
+     Text inks (danger-ink, warning-ink) flip in .dark. */
+  --destructive: #da3b3b; --danger-ink: #a52222; --danger-soft: #fedddd;
+  --warning: #dc880a; --warning-ink: #954c12; --warning-soft: #fdf7cf;
+  --success: #17a25f; --success-ink: #0f6e41; --success-soft: #e3f6ec;
+  /* violet: people and meetings. Used sparingly, for kind, never for status. */
+  --violet: #7c5cdb; --violet-ink: #5b3fb8; --violet-soft: #efeafd;
+
+
+  /* Ask shadow scale, warm stone-900 */
+  --shadow-2xs-value: 0px 1px 0px rgb(29 28 27 / 0.05);
+  --shadow-xs-value: 0px 1px 2px rgb(29 28 27 / 0.05);
+  --shadow-sm-value: 0px 1px 3px rgb(29 28 27 / 0.1), 0px 1px 2px rgb(29 28 27 / 0.1);
+  --shadow-md-value: 0px 4px 6px rgb(29 28 27 / 0.1), 0px 2px 4px rgb(29 28 27 / 0.1);
+  --shadow-lg-value: 0px 10px 15px rgb(29 28 27 / 0.1), 0px 4px 6px rgb(29 28 27 / 0.1);
+  --shadow-xl-value: 0px 20px 25px rgb(29 28 27 / 0.1), 0px 8px 10px rgb(29 28 27 / 0.1);
+  --shadow-ambient-value: 0px 4px 20px rgb(29 28 27 / 0.04);
+}
+.dark {
+  /* page stone/900, cards stone/850, menus stone/800 */
+  --background: #242221; --rail: #2b2928; --canvas: #1d1c1b; --card: #2b2928; --popover: #2b2928;
+  --muted: #2b2928; --accent: #413f3d; --secondary: #2b2928;
+  --foreground: #fcfcfc; --subtle: #d4d1ce; --muted-foreground: #a29d98; --faint: #8a847e;
+  --border: color-mix(in srgb, #fffaf0 15%, transparent);
+  --input: color-mix(in srgb, #fffaf0 20%, transparent);
+  --ring: #ded9d3;
+  --primary: #fcfcfc; --primary-foreground: #1d1c1b;
+  --brand: #3377ff; --brand-ink: #8fb4ff; --brand-soft: rgb(51 119 255 / 0.16); --brand-line: rgb(51 119 255 / 0.4);
+  --danger-ink: #f68686; --danger-soft: rgb(75 11 11 / 0.4);
+  --warning-ink: #f1ae16; --warning-soft: rgb(72 27 9 / 0.4);
+  --success: #4bdd96; --success-ink: #6fe0a8; --success-soft: rgb(23 162 95 / 0.18);
+  --violet: #9b82f0; --violet-ink: #c0b0fa; --violet-soft: rgb(124 92 219 / 0.2);
+
+  --shadow-2xs-value: 0px 1px 0px rgb(22 21 20 / 0.15);
+  --shadow-xs-value: 0px 1px 2px rgb(22 21 20 / 0.15);
+  --shadow-sm-value: 0px 1px 3px rgb(22 21 20 / 0.25), 0px 1px 2px rgb(22 21 20 / 0.25);
+  --shadow-md-value: 0px 4px 6px rgb(22 21 20 / 0.3), 0px 2px 4px rgb(22 21 20 / 0.25);
+  --shadow-lg-value: 0px 10px 15px rgb(22 21 20 / 0.3), 0px 4px 6px rgb(22 21 20 / 0.25);
+  --shadow-xl-value: 0px 20px 25px rgb(22 21 20 / 0.3), 0px 8px 10px rgb(22 21 20 / 0.25);
+  --shadow-ambient-value: 0px 4px 20px rgb(22 21 20 / 0.2);
+}
+
+/* ---------- 2. Theme ---------- */
+@theme inline {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  /* Ask DS radii: 8 default, 2 xs, 4 sm, 12 md, 16 lg, 24 xl */
+  --radius: 0.5rem;
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --shadow-2xs: var(--shadow-2xs-value);
+  --shadow-xs: var(--shadow-xs-value);
+  --shadow-sm: var(--shadow-sm-value);
+  --shadow-md: var(--shadow-md-value);
+  --shadow-lg: var(--shadow-lg-value);
+  --shadow-xl: var(--shadow-xl-value);
+  --shadow-ambient: var(--shadow-ambient-value);
+  --color-background: var(--background); --color-rail: var(--rail); --color-canvas: var(--canvas); --color-foreground: var(--foreground);
+  --color-card: var(--card); --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover); --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary); --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary); --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted); --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent); --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border); --color-input: var(--input); --color-ring: var(--ring); --color-scrim: var(--scrim);
+  --color-subtle: var(--subtle); --color-faint: var(--faint);
+  --color-brand: var(--brand); --color-brand-ink: var(--brand-ink); --color-brand-soft: var(--brand-soft); --color-brand-line: var(--brand-line);
+  --color-warning: var(--warning); --color-warning-ink: var(--warning-ink); --color-warning-soft: var(--warning-soft);
+  --color-danger-ink: var(--danger-ink); --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success); --color-success-ink: var(--success-ink); --color-success-soft: var(--success-soft);
+  --color-violet: var(--violet); --color-violet-ink: var(--violet-ink); --color-violet-soft: var(--violet-soft);
+}
+
+/* ---------- 3. Base ---------- */
+@layer base {
+  * { @apply border-border; }
+  html { color-scheme: light; }
+  html.dark { color-scheme: dark; }
+  body {
+    @apply bg-canvas text-foreground font-sans antialiased;
+    font-size: 14px; line-height: 22px;
+    font-feature-settings: "calt";
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; border-radius: 8px; }
+  ::selection { background: var(--brand-soft); color: var(--foreground); }
+  ::placeholder { color: var(--faint); }
+  time { font-variant-numeric: tabular-nums; }
+}
+
+/* ---------- 4. Type scale ---------- */
+@utility t-display { font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.018em; }
+@utility t-title   { font-size: 17px; line-height: 24px; font-weight: 600; letter-spacing: -0.012em; }
+@utility t-lead    { font-size: 16px; line-height: 26px; letter-spacing: -0.006em; }
+@utility t-body    { font-size: 14px; line-height: 22px; }
+@utility t-small   { font-size: 13px; line-height: 20px; }
+@utility t-meta    { font-size: 12px; line-height: 16px; }
+/* numbers that line up (times, counts) */
+@utility num { font-variant-numeric: tabular-nums; }
+
+/* ---------- 5. Components ---------- */
+@layer components {
+  /* text link inside copy */
+  .link { @apply font-medium text-brand-ink underline-offset-2 hover:underline; }
+
+  /* text field */
+  .field { @apply t-body w-full rounded-md border border-input bg-background px-3 py-2 outline-none transition-colors placeholder:text-faint focus:border-ring; }
+
+  /* segmented control: <div class="seg"><button class="seg-item" aria-pressed>…</button></div> */
+  .seg { @apply inline-flex items-center gap-0.5 rounded-lg bg-muted p-0.5; }
+  .seg-item { @apply t-small h-7 rounded-md px-2.5 font-medium text-muted-foreground transition-colors hover:text-foreground disabled:opacity-50; }
+  .seg-item[aria-pressed="true"] { @apply bg-background text-foreground; box-shadow: 0 0 0 1px var(--border), 0 1px 2px rgb(0 0 0 / .04); }
+
+  /* underline tabs: <div class="tabs"><button class="tab" aria-selected>…</button></div> */
+  .tabs { @apply flex gap-6 border-b; }
+  .tab { @apply t-body -mb-px flex items-baseline gap-1.5 border-b-2 border-transparent pb-2.5 font-medium text-muted-foreground transition-colors hover:text-foreground; }
+  .tab[aria-selected="true"] { @apply border-foreground text-foreground; }
+  .tab-count { @apply t-meta num font-normal text-muted-foreground; }
+
+  /* card: every panel on the page. <section class="card"><header class="card-head">…</header><div class="card-body">…</div></section> */
+  .card { @apply flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border bg-background shadow-ambient; }
+  .card-head { @apply flex h-12 flex-none items-center gap-2 px-4; }
+  .card-title { @apply t-body flex items-center gap-2 font-semibold whitespace-nowrap; }
+  .card-title svg { @apply size-4 text-muted-foreground; }
+  .card-body { @apply min-h-0 flex-1 overflow-y-auto px-4 pb-4; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted-foreground) 30%, transparent) transparent; }
+
+  /* Rows: every list on the page (Needs you, Workstreams, Today, Inbox, agenda, Plan, Notes) is built from these.
+     <li class="entry">
+       <span class="entry-lead">logo / caret / checkbox / dot</span>
+       <div class="entry-body">
+         <p class="entry-title">Name <span class="entry-meta">time · place</span></p>
+         <p class="entry-text">What it's about</p>
+         <p class="entry-marks">Updated 09:41 · Due today</p>
+       </div>
+       <div class="entry-icons">buttons</div>
+     </li> */
+  .entry { @apply flex gap-3 py-3; }
+  .entry-lead { @apply flex h-[22px] w-5 flex-none items-center justify-center; }
+  .entry-body { @apply min-w-0 flex-1; }
+  .entry-title { @apply t-body flex min-w-0 items-baseline gap-2 font-semibold text-foreground; }
+  .entry-meta { @apply t-small num flex min-w-0 flex-none items-center gap-1.5 font-normal text-muted-foreground; }
+  .entry-text { @apply t-body text-subtle; }
+  .entry-title + .entry-text { @apply mt-0.5; }
+  .entry-marks { @apply t-meta mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted-foreground empty:hidden; }
+  .entry-icons { @apply -my-[5px] flex flex-none items-start justify-end; }
+
+  /* small heading over a group of rows or a block in a dialog ("Follow-ups", "Say", "Explained") */
+  .label { @apply t-small font-semibold text-foreground; }
+  /* personal time (focus, lunch) on the day strip */
+  .hatch { background: repeating-linear-gradient(135deg, var(--faint) 0 1.5px, transparent 1.5px 5px); opacity: .7; }
+  /* a source citation: app icon + a short name, in a quiet pill */
+  .chip { @apply t-meta inline-flex max-w-full min-w-0 items-center gap-1 rounded-md bg-muted px-1.5 py-0.5 font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground; }
+  /* status tag: a small soft pill. <span class="tag" data-tone="danger|warning|success|brand|violet">Blocked</span>
+     Tone = meaning (danger blocked/overdue, warning at risk/clash/unanswered, success done/ready, brand needs you/new,
+     violet people/meetings). No tone = neutral. One tag per row at most where possible; it is a signal, not decoration. */
+  /* Every tone is one recipe: a faint wash and hairline of its base colour, its ink for the text, and a small dot in the
+     base colour. Same strength for every tone, so no chip shouts louder than its meaning. */
+  .tag { @apply t-meta inline-flex flex-none items-center gap-1.5 rounded-full px-2 py-px font-medium whitespace-nowrap text-muted-foreground;
+         --tone: var(--muted-foreground);
+         background: color-mix(in srgb, var(--tone) 9%, transparent);
+         box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 20%, transparent); }
+  .tag[data-tone]:not(.num)::before { content: ''; @apply size-1.5 flex-none rounded-full; background: var(--tone); }
+  .tag:has(> svg)::before { display: none; }
+  .tag > svg { @apply size-3 flex-none; }
+  .tag[data-tone="danger"]  { --tone: var(--destructive); @apply text-danger-ink; }
+  .tag[data-tone="warning"] { --tone: var(--warning); @apply text-warning-ink; }
+  .tag[data-tone="success"] { --tone: var(--success); @apply text-success-ink; }
+  .tag[data-tone="brand"]   { --tone: var(--brand); @apply text-brand-ink; }
+  .tag[data-tone="violet"]  { --tone: var(--violet); @apply text-violet-ink; }
+  .dark .tag, .tag:is(.dark *) { background: color-mix(in srgb, var(--tone) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tone) 30%, transparent); }
+  /* the @homi mention, in the field and in sent comments */
+  .mention { @apply mx-px inline-block rounded-sm bg-brand-soft px-1 align-baseline font-medium text-brand-ink; line-height: 1.35; }
+  /* the one hover label (HoverTips in bits.tsx): compact, dark, at most 256px wide; later lines are greyed details */
+  .hover-tip { @apply t-meta pointer-events-none fixed z-[100] w-max max-w-64 rounded-md bg-foreground px-2.5 py-1 text-left break-words text-background shadow-md; }
+  /* a citation icon after a prep point: the app logo only, the title on hover */
+  .cite { @apply grid size-5 place-items-center rounded-sm opacity-70 transition hover:bg-accent hover:opacity-100; }
+  .cite > img, .cite > svg { @apply m-0; }
+  .chip > img, .chip > svg { @apply flex-none; } /* the icon never shrinks; a long name is cut with … (full title on hover) */
+  /* nothing to show */
+  .empty { @apply t-body py-8 text-center text-muted-foreground; }
+
+  /* the question-and-answer thread under a recap entry: past Q&As, a pending question, then the input */
+  .thread { @apply mt-3 overflow-hidden rounded-lg border bg-muted; }
+  .thread > * + * { @apply border-t; }
+  .thread-item { @apply px-3 py-2.5; }
+  .thread-q { @apply t-small text-muted-foreground; }
+  .thread-q b { @apply mr-1.5 font-medium text-foreground; }
+  .thread-a { @apply t-body mt-1 text-foreground; }
+  .thread-input { @apply flex items-center gap-2 bg-background py-1.5 pr-1.5 pl-3; }
+  .thread-input input, .mention-input { @apply t-body min-w-0 flex-1 bg-transparent outline-none; }
+  .mention-input { @apply overflow-x-auto whitespace-nowrap; scrollbar-width: none; }
+  /* in a comment thread the field grows with the text (up to ~5 lines, then scrolls), send button stays at the bottom */
+  .thread-input { @apply items-end; }
+  .thread-input .mention-input { @apply max-h-32 overflow-x-hidden overflow-y-auto py-1 break-words whitespace-pre-wrap; }
+  .mention-input[data-empty]::before { content: attr(data-placeholder); color: var(--faint); }
+
+  /* a list where rows are separated by hairlines */
+  .rows > li + li { @apply border-t; }
+
+  /* quiet box: answers, drafts, "Homi is working" */
+  .quiet { @apply t-small rounded-lg bg-muted px-3 py-2 text-subtle; }
+  .working { @apply t-small flex items-center gap-2 text-brand-ink; }
+
+  .spinner { @apply inline-block size-3.5 flex-none animate-spin rounded-full border-2 border-brand-line border-t-brand; }
+
+  /* small status dot */
+  .dot { @apply inline-block size-1.5 flex-none rounded-full; }
+
+  /* scratchpad paper */
+  .dot-grid { background-image: radial-gradient(var(--border) 1px, transparent 1.3px); background-size: 20px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
+
+/* Ask hairline: on retina a 0.5px border is one physical pixel. */
+:root { --ds-border-width: 1px; }
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 2dppx) {
+  :root { --ds-border-width: 0.5px; }
+}
+@layer utilities {
+  .border { border-width: var(--ds-border-width); }
+  .border-x { border-inline-width: var(--ds-border-width); }
+  .border-y { border-block-width: var(--ds-border-width); }
+  .border-t { border-top-width: var(--ds-border-width); }
+  .border-r { border-right-width: var(--ds-border-width); }
+  .border-b { border-bottom-width: var(--ds-border-width); }
+  .border-l { border-left-width: var(--ds-border-width); }
+}
+
+/* Connections: the lines around the picked chip carry a slow moving dash, so you see which way things connect. */
+@keyframes homi-flow { to { stroke-dashoffset: -24; } }
+.homi-flow { stroke-dasharray: 6 6; animation: homi-flow 1.2s linear infinite; }
+@media (prefers-reduced-motion: reduce) { .homi-flow { animation: none; stroke-dasharray: none; } }
+
+/* The one open row in a list (Needs you, Updates): it rises off the page as a white card. Lists sit on the page, not in a card. */
+@layer components {
+  /* -mx-3 fits the Brief panel's px-3; wider, the panel scrolls sideways. */
+  /* An opened row sits in a soft tinted well (no border, no shadow); its content panels are white on top of it. */
+  .rows > li.entry-open, .rows > .entry-open { @apply -mx-3 my-2 rounded-2xl bg-muted px-3; }
+  .entry-open .thread { @apply rounded-xl border-0 shadow-xs ring-1 ring-border/60; }
+  .rows > li.entry-open + li { @apply border-t-0; }
+}

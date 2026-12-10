@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+.stub/
+*.log
+.env
+.env.*
+.claude/
+*.pptx
+*.key
+*.pem
