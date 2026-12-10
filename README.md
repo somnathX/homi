@@ -32,13 +32,15 @@ Without a helper connected, the page shows demo data, so you can look around fir
 
 ## How it works
 
-```
-Chrome new tab (this extension)  ──HTTP + token──▶  Homi helper (Node, on your Mac, 127.0.0.1:4848)
-                                                        │
-                                                        ├─ claude -p … ──▶ your claude.ai connectors (Slack, Gmail, Calendar,
-                                                        │                  Notion, Drive, Linear, Teams), read-only tools only
-                                                        └─ glab ─────────▶ your GitLab To-Do list
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/architecture-dark.svg">
+  <img alt="How Homi works: the new tab talks to the Homi helper on your Mac, which runs Claude Code with read-only tools against your claude.ai connectors, and reads GitLab with glab." src="docs/diagrams/architecture-light.svg">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/diagrams/day-dark.svg">
+  <img alt="A day with Homi: eight readers every hour merged into memory, and one briefing run each morning that sees every source, the previous briefing and what you closed." src="docs/diagrams/day-light.svg">
+</picture>
 
 - The **extension** is a static React page. It talks only to the helper on `127.0.0.1`.
 - The **helper** starts at login (a launchd agent) and refreshes every hour during your work hours. It runs Claude Code in non-interactive mode with an allow-list of **read-only** tools, then saves what it found in `~/.homi`.

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700" role="img" aria-label="What Homi does every hour and every morning." font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Inter, Helvetica, Arial, sans-serif">
+<defs>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6366f1"/></marker>
+ <linearGradient id="gr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+</defs>
+<rect width="1200" height="700" rx="20" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="40" y="52" font-size="22" font-weight="750" fill="#111118" text-anchor="start">A day with Homi</text>
+<text x="40" y="78" font-size="15" font-weight="400" fill="#5b5b6e" text-anchor="start">Small, cheap readers every hour; one careful run each morning that sees everything at once.</text>
+<rect x="40" y="104" width="1120" height="260" rx="18" fill="#f6f6f9" stroke="#e2e2ea"/>
+<text x="64" y="136" font-size="12" font-weight="700" fill="#9a9aad" text-anchor="start">EVERY HOUR, IN YOUR WORK HOURS</text>
+<rect x="64" y="156" width="112" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="81" cy="172" r="5" fill="#E01E5A"/>
+<text x="94" y="177" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Slack</text>
+<rect x="186" y="156" width="112" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="203" cy="172" r="5" fill="#5B5FC7"/>
+<text x="216" y="177" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Teams</text>
+<rect x="64" y="200" width="112" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="81" cy="216" r="5" fill="#EA4335"/>
+<text x="94" y="221" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Gmail</text>
+<rect x="186" y="200" width="112" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="203" cy="216" r="5" fill="#4285F4"/>
+<text x="216" y="221" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Calendar</text>
+<rect x="64" y="244" width="112" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="81" cy="260" r="5" fill="#111111"/>
+<text x="94" y="265" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Notion</text>
+<rect x="186" y="244" width="112" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="203" cy="260" r="5" fill="#0F9D58"/>
+<text x="216" y="265" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Drive</text>
+<rect x="64" y="288" width="112" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="81" cy="304" r="5" fill="#5E6AD2"/>
+<text x="94" y="309" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Linear</text>
+<rect x="186" y="288" width="112" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="203" cy="304" r="5" fill="#FC6D26"/>
+<text x="216" y="309" font-size="14" font-weight="500" fill="#111118" text-anchor="start">GitLab</text>
+<text x="64" y="350" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">8 readers in parallel, each reads only what is new</text>
+<rect x="350" y="196" width="172" height="96" rx="14" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="366" y="226" font-size="16" font-weight="700" fill="#111118" text-anchor="start">Merge in code</text>
+<text x="366" y="250" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">drop duplicates</text>
+<text x="366" y="270" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">keep your edits</text>
+<rect x="550" y="196" width="172" height="96" rx="14" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="566" y="226" font-size="16" font-weight="700" fill="#111118" text-anchor="start">Memory</text>
+<text x="566" y="250" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">~/.homi/memory.json</text>
+<text x="566" y="270" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">the single source of truth</text>
+<path d="M522 244 L550 244" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="750" y="196" width="172" height="96" rx="14" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="766" y="226" font-size="16" font-weight="700" fill="#111118" text-anchor="start">Headline</text>
+<text x="766" y="250" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">short brief, top 3</text>
+<text x="766" y="270" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">evening wrap-up</text>
+<path d="M722 244 L750 244" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="950" y="196" width="172" height="96" rx="14" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="966" y="226" font-size="16" font-weight="700" fill="#111118" text-anchor="start">New tab</text>
+<text x="966" y="250" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">updates live</text>
+<text x="966" y="270" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">even mid-refresh</text>
+<path d="M922 244 L950 244" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M300 244 L350 244" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="390" width="1120" height="270" rx="18" fill="#f6f6f9" stroke="#e2e2ea"/>
+<text x="64" y="422" font-size="12" font-weight="700" fill="#9a9aad" text-anchor="start">EACH MORNING, AND WHEN YOU PRESS REBUILD BRIEFING</text>
+<rect x="64" y="440" width="250" height="34" rx="10" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="80" y="462" font-size="14" font-weight="500" fill="#111118" text-anchor="start">All your sources</text>
+<path d="M314 457 L380 457 L380 548" fill="none" stroke="#6366f1" stroke-width="2"/>
+<rect x="64" y="482" width="250" height="34" rx="10" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="80" y="504" font-size="14" font-weight="500" fill="#111118" text-anchor="start">The previous briefing</text>
+<path d="M314 499 L380 499 L380 548" fill="none" stroke="#6366f1" stroke-width="2"/>
+<rect x="64" y="524" width="250" height="34" rx="10" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="80" y="546" font-size="14" font-weight="500" fill="#111118" text-anchor="start">What you closed, and why</text>
+<path d="M314 541 L380 541 L380 548 L420 548" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="64" y="566" width="250" height="34" rx="10" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="80" y="588" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Your instructions and prompt</text>
+<path d="M314 583 L380 583 L380 548" fill="none" stroke="#6366f1" stroke-width="2"/>
+<rect x="64" y="608" width="250" height="34" rx="10" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="80" y="630" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Meeting notes you pasted</text>
+<path d="M314 625 L380 625 L380 548" fill="none" stroke="#6366f1" stroke-width="2"/>
+<rect x="420" y="476" width="300" height="144" rx="16" fill="url(#gr)"/>
+<text x="444" y="512" font-size="19" font-weight="750" fill="#ffffff" text-anchor="start">Briefing run</text>
+<text x="444" y="538" font-size="14" font-weight="400" fill="#f1f0ff" text-anchor="start">one Claude run (Opus by default)</text>
+<text x="444" y="560" font-size="14" font-weight="400" fill="#f1f0ff" text-anchor="start">reads every source at once,</text>
+<text x="444" y="582" font-size="14" font-weight="400" fill="#f1f0ff" text-anchor="start">carries yesterday forward,</text>
+<text x="444" y="604" font-size="14" font-weight="400" fill="#f1f0ff" text-anchor="start">drops only what is resolved</text>
+<rect x="790" y="446" width="350" height="42" rx="10" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="806" y="472" font-size="15" font-weight="650" fill="#111118" text-anchor="start">Waiting on you</text>
+<text x="936" y="472" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">who needs what, ranked</text>
+<path d="M760 467 L790 467" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="790" y="496" width="350" height="42" rx="10" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="806" y="522" font-size="15" font-weight="650" fill="#111118" text-anchor="start">Your work</text>
+<text x="936" y="522" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">each workstream with a status</text>
+<path d="M760 517 L790 517" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="790" y="546" width="350" height="42" rx="10" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="806" y="572" font-size="15" font-weight="650" fill="#111118" text-anchor="start">Today</text>
+<text x="936" y="572" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">3–5 steps, not already planned</text>
+<path d="M760 567 L790 567" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="790" y="596" width="350" height="42" rx="10" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="806" y="622" font-size="15" font-weight="650" fill="#111118" text-anchor="start">Spoken briefing</text>
+<text x="936" y="622" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">30 seconds, made on your Mac</text>
+<path d="M760 617 L790 617" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M720 548 L760 548 M760 467 L760 617" fill="none" stroke="#6366f1" stroke-width="2"/>
+<text x="40" y="688" font-size="13" font-weight="400" fill="#9a9aad" text-anchor="start">Clicking Reply, Explain, Prep or RSVP starts a background job in the helper; replies come back as drafts for you to send.</text>
+</svg>

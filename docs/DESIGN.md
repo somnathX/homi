@@ -106,29 +106,22 @@ sh ./helper/install.sh uninstall
 
 ## 2. Architecture
 
-```
-┌──────────────────────────┐  HTTP 127.0.0.1:4848 · Bearer token · Origin allow-list  ┌───────────────────────────────┐
-│ Chrome new tab (dist/)   │ ⇄──────────────────────────────────────────────────────⇄ │ Homi helper (Node, launchd)   │
-│ or localhost:4850 (dev)  │                                                          │ ~/.homi/                      │
-│ React · shadcn/ui        │  polls /status and /memory while anything runs           │ · scheduler (hourly, recap)   │
-│ renders memory.json      │                                                          │ · background jobs             │
-│ notes, scratchpad local  │                                                          │ · memory.json (truth)         │
-└──────────────────────────┘                                                          └───────────────┬───────────────┘
-                                                                                                      │ spawns
-                                                                                                      ▼
-                                   claude -p  (claude.ai login · read-only tool allow-lists · JSON schema output)
-                                   claude.ai connectors: Slack · Teams · Gmail · Calendar · Notion · Drive · Linear  (+ GitLab via glab)
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/architecture-dark.svg">
+  <img alt="How Homi works: the new tab talks to the Homi helper on your Mac, which runs Claude Code with read-only tools against your claude.ai connectors, and reads GitLab with glab." src="diagrams/architecture-light.svg">
+</picture>
 
-### Hourly refresh
-```
-Refresh (hourly, Check everything, or one source from the ↻ menu)
-  ├─ Slack · Teams · Gmail · Calendar · Notion · Drive · Linear · GitLab readers, in parallel, read-only
-  │    each reads only since its own cursor, re-checks items still shown as waiting,
-  │    checks follow-ups that are due, and fails loudly if it couldn't use its tools (one retry)
-  ↓  merged in code as each reader finishes (window check, dedupe, your edits kept)
-  Brief step (full refreshes only): headline, bottom line, top 3, 19:00 wrap-up
-```
+### Hourly refresh and the morning briefing
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="diagrams/day-dark.svg">
+  <img alt="A day with Homi: eight readers every hour merged into memory, and one briefing run each morning that sees every source, the previous briefing and what you closed." src="diagrams/day-light.svg">
+</picture>
+
+- **Readers** (Slack, Teams, Gmail, Calendar, Notion, Drive, Linear, GitLab) run in parallel and read-only. Each reads only since its own cursor, re-checks items still shown as waiting, checks follow-ups that are due, and fails loudly if it couldn't use its tools (one retry).
+- **Merge** happens in code as each reader finishes (window check, dedupe, your edits kept).
+- **Brief step** (full refreshes only): headline, bottom line, top 3, 19:00 wrap-up.
+
 A request for another source while one runs is **queued** and runs right after.
 
 ### Recap

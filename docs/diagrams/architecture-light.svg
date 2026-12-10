@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" role="img" aria-label="How Homi works: the new tab talks to a helper on your Mac, which runs Claude Code against your claude.ai connectors and GitLab." font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Inter, Helvetica, Arial, sans-serif">
+<defs>
+ <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6366f1"/></marker>
+ <linearGradient id="gr" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#6366f1"/><stop offset="1" stop-color="#d946ef"/></linearGradient>
+</defs>
+<rect width="1200" height="600" rx="20" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="40" y="52" font-size="22" font-weight="750" fill="#111118" text-anchor="start">How Homi works</text>
+<text x="40" y="78" font-size="15" font-weight="400" fill="#5b5b6e" text-anchor="start">Everything runs on your Mac, through your own Claude Code login. There is no Homi server.</text>
+<rect x="40" y="120" width="300" height="330" rx="18" fill="#f6f6f9" stroke="#e2e2ea"/>
+<text x="60" y="150" font-size="12" font-weight="700" fill="#9a9aad" text-anchor="start">YOUR BROWSER</text>
+<rect x="60" y="166" width="260" height="264" rx="14" fill="#ffffff" stroke="#e2e2ea"/>
+<rect x="80" y="186" width="34" height="34" rx="9" fill="url(#gr)"/><circle cx="97" cy="203" r="9" fill="none" stroke="#fff" stroke-width="3"/><circle cx="97" cy="203" r="3" fill="#fff"/>
+<text x="126" y="201" font-size="17" font-weight="700" fill="#111118" text-anchor="start">Homi new tab</text>
+<text x="126" y="220" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">Chrome extension</text>
+<circle cx="86" cy="253" r="3.5" fill="#6366f1"/><text x="98" y="258" font-size="15" font-weight="600" fill="#111118" text-anchor="start">Briefing</text>
+<text x="98" y="276" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">who waits on you, your work</text>
+<circle cx="86" cy="295" r="3.5" fill="#6366f1"/><text x="98" y="300" font-size="15" font-weight="600" fill="#111118" text-anchor="start">Your day</text>
+<text x="98" y="318" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">meetings, prep, free time</text>
+<circle cx="86" cy="337" r="3.5" fill="#6366f1"/><text x="98" y="342" font-size="15" font-weight="600" fill="#111118" text-anchor="start">Plan and notes</text>
+<text x="98" y="360" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">todos, priorities</text>
+<circle cx="86" cy="379" r="3.5" fill="#6366f1"/><text x="98" y="384" font-size="15" font-weight="600" fill="#111118" text-anchor="start">Ask  ⌘K</text>
+<text x="98" y="402" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">chat that knows it all</text>
+<rect x="420" y="120" width="360" height="330" rx="18" fill="#f6f6f9" stroke="#e2e2ea"/>
+<text x="440" y="150" font-size="12" font-weight="700" fill="#9a9aad" text-anchor="start">YOUR MAC</text>
+<rect x="440" y="166" width="320" height="264" rx="14" fill="#ffffff" stroke="#e2e2ea"/>
+<text x="460" y="198" font-size="17" font-weight="700" fill="#111118" text-anchor="start">Homi helper</text>
+<text x="460" y="217" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">Node · starts at login · 127.0.0.1 only</text>
+<rect x="456" y="250" width="288" height="48" rx="10" fill="#f6f6f9" stroke="#e2e2ea"/>
+<text x="470" y="270" font-size="14" font-weight="650" fill="#111118" text-anchor="start">Scheduler</text>
+<text x="470" y="288" font-size="12.5" font-weight="400" fill="#5b5b6e" text-anchor="start">hourly at work, a briefing each morning</text>
+<rect x="456" y="308" width="288" height="48" rx="10" fill="#f6f6f9" stroke="#e2e2ea"/>
+<text x="470" y="328" font-size="14" font-weight="650" fill="#111118" text-anchor="start">Background jobs</text>
+<text x="470" y="346" font-size="12.5" font-weight="400" fill="#5b5b6e" text-anchor="start">prep, drafts, Ask; run with the tab closed</text>
+<rect x="456" y="366" width="288" height="48" rx="10" fill="#f6f6f9" stroke="#e2e2ea"/>
+<text x="470" y="386" font-size="14" font-weight="650" fill="#111118" text-anchor="start">~/.homi</text>
+<text x="470" y="404" font-size="12.5" font-weight="400" fill="#5b5b6e" text-anchor="start">memory, settings, logs; readable only by you</text>
+<path d="M340 290 L420 290" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)" marker-start="url(#ar)"/>
+<rect x="330" y="250" width="100" height="28" rx="14" fill="#eef0ff" stroke="#eef0ff"/>
+<text x="380.0" y="269" font-size="13" font-weight="600" fill="#6366f1" text-anchor="middle">token</text>
+<rect x="860" y="120" width="300" height="104" rx="18" fill="#f6f6f9" stroke="#e2e2ea"/>
+<text x="880" y="152" font-size="17" font-weight="700" fill="#111118" text-anchor="start">Claude Code</text>
+<text x="880" y="174" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">claude -p, on your claude.ai plan</text>
+<text x="880" y="194" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">read-only tools · structured answers</text>
+<path d="M760 200 L810 200 L810 172 L860 172" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="860" y="252" width="300" height="198" rx="18" fill="#f6f6f9" stroke="#e2e2ea"/>
+<text x="880" y="280" font-size="12" font-weight="700" fill="#9a9aad" text-anchor="start">claude.ai connectors</text>
+<rect x="880" y="296" width="126" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="897" cy="312" r="5" fill="#E01E5A"/>
+<text x="910" y="317" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Slack</text>
+<rect x="1018" y="296" width="126" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="1035" cy="312" r="5" fill="#5B5FC7"/>
+<text x="1048" y="317" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Teams</text>
+<rect x="880" y="334" width="126" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="897" cy="350" r="5" fill="#EA4335"/>
+<text x="910" y="355" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Gmail</text>
+<rect x="1018" y="334" width="126" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="1035" cy="350" r="5" fill="#4285F4"/>
+<text x="1048" y="355" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Calendar</text>
+<rect x="880" y="372" width="126" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="897" cy="388" r="5" fill="#111111"/>
+<text x="910" y="393" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Notion</text>
+<rect x="1018" y="372" width="126" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="1035" cy="388" r="5" fill="#0F9D58"/>
+<text x="1048" y="393" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Drive</text>
+<rect x="880" y="410" width="126" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="897" cy="426" r="5" fill="#5E6AD2"/>
+<text x="910" y="431" font-size="14" font-weight="500" fill="#111118" text-anchor="start">Linear</text>
+<path d="M1010 224 L1010 252" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="860" y="470" width="300" height="60" rx="18" fill="#f6f6f9" stroke="#e2e2ea"/>
+<rect x="880" y="484" width="110" height="32" rx="16" fill="#ffffff" stroke="#e2e2ea"/>
+<circle cx="897" cy="500" r="5" fill="#FC6D26"/>
+<text x="910" y="505" font-size="14" font-weight="500" fill="#111118" text-anchor="start">GitLab</text>
+<text x="1004" y="505" font-size="13" font-weight="400" fill="#5b5b6e" text-anchor="start">via glab, your To-Do list</text>
+<path d="M760 400 L810 400 L810 500 L860 500" fill="none" stroke="#6366f1" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="470" width="740" height="60" rx="16" fill="#eef0ff" stroke="#eef0ff"/>
+<path d="M60 500 l5 5 l10 -11" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="505" font-size="14" font-weight="600" fill="#111118" text-anchor="start">Reads with read-only tools</text>
+<path d="M296 500 l5 5 l10 -11" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="318" y="505" font-size="14" font-weight="600" fill="#111118" text-anchor="start">Writes only when you click</text>
+<path d="M532 500 l5 5 l10 -11" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/><text x="554" y="505" font-size="14" font-weight="600" fill="#111118" text-anchor="start">Replies saved as drafts, never sent</text>
+<text x="40" y="570" font-size="13" font-weight="400" fill="#9a9aad" text-anchor="start">Each new tab asks the helper for the latest memory; the helper does all the reading, on a schedule, with or without a tab open.</text>
+</svg>
