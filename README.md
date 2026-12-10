@@ -4,6 +4,13 @@
 
 It runs on your own Mac, through your own [Claude Code](https://docs.claude.com/en/docs/claude-code) login. Homi reads and prepares; **you** decide, send and close.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/homi-dark.png">
+  <img alt="Homi's new tab: the morning headline, who is waiting on you, and today's meetings and todos" src="docs/screenshots/homi-light.png">
+</picture>
+
+<sub>Screenshots show the built-in demo data; every name and message in them is made up.</sub>
+
 > Named after Homi J. Bhabha, who turned a lot of scattered energy into focused institutions. Homi tries to do the same for your workday.
 
 ## What you get
@@ -18,6 +25,8 @@ It runs on your own Mac, through your own [Claude Code](https://docs.claude.com/
 - **Related.** Asks, workstreams, inbox items and todos grouped by the people, tickets and threads they share.
 - **Ask.** A chat with Claude that knows everything above (`⌘K`).
 - **Spoken briefing** with captions, generated on your Mac with an open-source voice model.
+
+<img alt="An ask opened in Homi: the next step, what happened so far, and reply, explain, todo and dismiss actions" src="docs/screenshots/homi-detail.png">
 
 Without a helper connected, the page shows demo data, so you can look around first.
 
