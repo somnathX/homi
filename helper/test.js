@@ -155,7 +155,9 @@ const { applyTodoOp, setTop3, applyChanges, itemOp, tidyReply, tidyText } = requ
 // Recap prompt + recap model
 {
   const { readRecapPrompt, prevWorkdayStart } = require('./engine.js');
-  assert.ok(readRecapPrompt(process.env.HOMI_DIR).includes('technical chief of staff'), 'default recap prompt ships with the helper');
+  assert.ok(readRecapPrompt(process.env.HOMI_DIR).includes("the user's personal chief of staff"), 'default recap prompt ships with the helper');
+  assert.equal(applyConfig({}, { role: 'Designer', timezone: 'Europe/London', voice: 'bf_emma' }), null, 'role, timezone and voice settable');
+  assert.ok(applyConfig({}, { timezone: 'Mars/Base' }), 'bad timezone rejected'); assert.ok(applyConfig({}, { voice: 'robot' }), 'unknown voice rejected');
   const cfgW = { work_hours: { days: [1, 2, 3, 4, 5], start: 8, end: 19 } };
   const mon = new Date('2026-11-16T10:00:00'), since = new Date(prevWorkdayStart(cfgW, mon));
   assert.equal(since.getDay(), 5, 'Monday recap reaches back to Friday'); assert.equal(since.getHours(), 8);
@@ -234,11 +236,16 @@ const srv = http.createServer(handler(cfg, { status: { running: false } }, {})).
       assert.deepEqual([r.remember, c.watched_channels, m.todos[0].done], [[], [], false], 'injected changes ignored');
       assert.equal(applyChanges(m, c, { remember: ['Alice is my manager'] }, 'now', 'remember Alice is my manager').remember.length, 1); }
     const put = (p, b) => fetch(base + p, { method: 'PUT', headers: { ...auth, 'Content-Type': 'application/json' }, body: JSON.stringify(b) });
+    const del = (p) => fetch(base + p, { method: 'DELETE', headers: auth });
+    assert.ok((await (await fetch(base + '/instructions', { headers: auth })).json()).text.includes('my manager'), 'default instructions until you save yours');
     assert.equal((await (await put('/instructions', { text: 'Alice is my manager' })).json()).text, 'Alice is my manager');
+    assert.ok((await (await del('/instructions')).json()).text.startsWith('- Anything from my manager'), 'reset brings the defaults back');
+    assert.equal((await (await put('/instructions', { text: '' })).json()).text, '', 'emptied instructions stay empty');
     assert.equal((await put('/instructions', { text: 'x'.repeat(5000) })).status, 400, 'instructions capped');
     assert.equal((await post('/followups', { op: 'dismiss', id: 'nope' })).status, 400);
     assert.equal((await (await put('/recap-prompt', { text: 'My prompt' })).json()).text, 'My prompt');
     assert.equal((await put('/recap-prompt', { text: '  ' })).status, 400, 'empty recap prompt rejected');
+    assert.ok((await (await del('/recap-prompt')).json()).text.includes('# WHO YOU ARE'), 'recap prompt reset to the default');
     assert.equal((fs.statSync(path.join(process.env.HOMI_DIR, 'config.json')).mode & 0o777), 0o600, 'config is private');
     // Meeting notes merged into a recap: only listed entries change; untouched ones keep text, id and tick.
     { const rc = { where_we_are: [{ project: 'KMS', status: 'at_risk', summary: 'x', points: [] }], waiting_on_you: [], today: ['a', 'b'], keys: { where: ['w1'], waiting: [], today: ['t1', 't2'] }, done: { t1: 'x' } };

@@ -53,7 +53,7 @@ npm install && npm run build
 |---|---|
 | Connections | Live status of the six claude.ai connectors, plus each one's last refresh result. Fix one at claude.ai → Settings → Connectors |
 | Watched Slack channels | **+ Add** opens a searchable list of your channels (cached a day, "Reload channel list" re-fetches). If nothing matches, add the typed name anyway |
-| What Homi should remember | Your standing instructions (`~/.homi/instructions.md`), read by every run |
+| What Homi should remember | Your standing instructions (`~/.homi/instructions.md`; the defaults in `helper/default-instructions.md` until you save), read by every run |
 | Recap prompt | The prompt the recap uses word for word (`~/.homi/recap-prompt.md` once edited) |
 | Automatic refresh | Days and from/to hours |
 | Reader model / Recap model | Haiku · Sonnet · Opus for the hourly readers; Sonnet · Opus for the recap |
@@ -298,7 +298,8 @@ Node.js standard library only, with no npm dependencies. It runs on `127.0.0.1:4
 | `engine.js` | Claude runner (`claude()`), readers (prompts, tool allow-lists), merge rules, brief step, scheduler, recap, recap questions, usage and token log |
 | `voice.js` | The spoken briefing: Kokoro George voice → `~/.homi/voice.wav`, per briefing |
 | `assistant.js` | Your edits (todos, plan, items, follow-ups), item actions, Ask, meeting prep, RSVP, voice-note cleanup, Slack channel list |
-| `recap-prompt.md` | Default recap prompt (the author's own; edit it in Settings) |
+| `recap-prompt.md` | Default recap prompt (generic; edit yours in Settings, Reset brings this back) |
+| `default-instructions.md` | Default standing instructions, used until you save your own |
 | `install.sh` / `test.js` | launchd install/uninstall · self-checks (`npm test`) |
 
 ```

@@ -57,7 +57,7 @@ The installer checks the requirements, builds the extension into `dist/`, starts
 
 1. Open `chrome://extensions`, turn on **Developer mode**, click **Load unpacked** and pick the `dist` folder.
 2. Open a new tab and paste the token when Homi asks for it.
-3. Open **Settings** (`,`) and check **Your name**, your work hours and which Slack channels to watch.
+3. Open **Settings** (`,`): set your name, role and time zone under **Profile**, your work hours, and which Slack channels to watch. Under **Instructions**, adjust the default instructions and briefing prompt to fit how you work; **Reset to default** brings them back.
 
 The first briefing takes a few minutes. Press **Rebuild briefing** to run it right away.
 
@@ -110,7 +110,9 @@ Logs are in `~/.homi/logs/helper.log`, and every Claude run is recorded in `~/.h
 | `helper/homi.js` | Helper: HTTP API, token and origin checks |
 | `helper/engine.js` | Hourly readers, the briefing, merging and memory |
 | `helper/assistant.js` | Chat, meeting prep, notes, drafts and RSVP |
-| `helper/recap-prompt.md` | Default briefing prompt (edit yours in Settings) |
+| `helper/recap-prompt.md` | Default briefing prompt (edit yours in Settings → Instructions) |
+| `helper/default-instructions.md` | Default standing instructions (same place) |
+| `docs/prompts/` | Example briefing prompts to start from |
 | `helper/test.js` | Tests for the helper's merge rules |
 | `docs/DESIGN.md` | Detailed design notes and decisions |
 

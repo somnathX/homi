@@ -1,0 +1,4 @@
+- Anything from my manager, or from a customer, comes first.
+- A direct question to me counts as waiting on me; an @channel or @here mention does not, unless it asks me by name.
+- Skip newsletters, marketing emails, automated notifications and calendar acceptances.
+- Keep replies you draft short and in my voice: plain, friendly, no filler.

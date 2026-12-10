@@ -13,13 +13,15 @@ import { helper, SOURCES, SOURCE_NAME } from '@/lib/homi';
 import { cn } from '@/lib/utils';
 import { setClock12, setModal, setTheme, setUserName, useHomi, type Theme } from '@/store';
 
-const PANES = [['general', 'General'], ['sources', 'Sources'], ['instructions', 'Instructions'], ['schedule', 'Schedule and models'], ['usage', 'Usage']] as const;
+const PANES = [['general', 'General'], ['profile', 'Profile'], ['sources', 'Sources'], ['instructions', 'Instructions'], ['schedule', 'Schedule and models'], ['usage', 'Usage']] as const;
 type Pane = (typeof PANES)[number][0];
 const CONN: Record<string, [string, string]> = {
   connected: ['bg-success', 'Connected'], 'needs-auth': ['bg-destructive', 'Sign-in needed'], pending: ['bg-warning', 'Starting up'], failed: ['bg-destructive', 'Failed'], missing: ['bg-destructive', 'Not added'],
 };
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-interface Cfg { name: string; watched_channels: string[]; work_hours: { days: number[]; start: number; end: number }; models: { worker: string; recap?: string }; timezone: string }
+interface Cfg { name: string; role: string; watched_channels: string[]; work_hours: { days: number[]; start: number; end: number }; models: Record<'worker' | 'recap' | 'prep' | 'chat', string>; timezone: string; voice: string; voices: string[] }
+const VOICE_NAME: Record<string, string> = { bm_george: 'George (British)', bf_emma: 'Emma (British)', am_michael: 'Michael (American)', af_heart: 'Heart (American)' };
+const MODEL_OPTS = [['haiku', 'Haiku'], ['sonnet', 'Sonnet'], ['opus', 'Opus']] as const;
 
 // One setting: title, optional explanation, then the control.
 function Setting({ title, hint, action, children }: { title: string; hint?: React.ReactNode; action?: React.ReactNode; children: React.ReactNode }) {
@@ -79,14 +81,18 @@ const dirty = new Set<string>();
 const leave = () => !dirty.size || confirm('Discard your unsaved changes?');
 // A text file kept by the helper (standing instructions, recap prompt). If it can't be loaded, nothing is editable,
 // so a Save can't replace the real file with an empty box.
-function TextSetting({ title, hint, path, rows, placeholder, okText }: { title: string; hint: string; path: string; rows: number; placeholder?: string; okText: string }) {
+function TextSetting({ title, hint, path, rows, placeholder, okText }: { title: string; hint: React.ReactNode; path: string; rows: number; placeholder?: string; okText: string }) {
   const [text, setText] = useState<string | null>(null), [was, setWas] = useState(''), [max, setMax] = useState(4000), [bad, setBad] = useState(false);
   useEffect(() => { helper(path).then((r) => { setText(r.text); setWas(r.text); setMax(r.max); }, () => setBad(true)); }, [path]);
   useEffect(() => { if (text !== null && text !== was) dirty.add(path); else dirty.delete(path); return () => { dirty.delete(path); }; }, [text, was, path]);
   if (bad) return <Setting title={title} hint={hint}><p className="t-body text-muted-foreground">Couldn't load this from the helper. Close Settings and try again.</p></Setting>;
   return (
     <Setting title={title} hint={hint}
-      action={<Button size="sm" disabled={text === null || text === was} onClick={() => helper(path, 'PUT', { text }).then((r) => { setText(r.text); setWas(r.text); saved(okText); }, failed)}>Save</Button>}>
+      action={<span className="flex gap-2">
+        <Button variant="ghost" size="sm" className="text-muted-foreground" disabled={text === null}
+          onClick={() => confirm(`Replace your ${title.toLowerCase()} with Homi's default?`) && helper(path, 'DELETE').then((r) => { setText(r.text); setWas(r.text); saved('Back to the default.'); }, failed)}>Reset to default</Button>
+        <Button size="sm" disabled={text === null || text === was} onClick={() => helper(path, 'PUT', { text }).then((r) => { setText(r.text); setWas(r.text); saved(okText); }, failed)}>Save</Button>
+      </span>}>
       <textarea rows={rows} value={text ?? ''} disabled={text === null} maxLength={max} onChange={(e) => setText(e.target.value)} aria-label={title} placeholder={placeholder} className="field t-small resize-y" />
     </Setting>
   );
@@ -173,21 +179,47 @@ function Schedule({ cfg, save }: { cfg: Cfg; save: (p: Partial<Cfg>) => void }) 
   );
   return (
     <>
-      <Setting title="Your name" hint="Used in the greeting, and so Homi knows which messages mention you.">
-        <Input key={cfg.name} defaultValue={cfg.name} maxLength={60} placeholder="e.g. Alex Morgan" aria-label="Your name" className="max-w-xs"
-          onBlur={(e) => { const v = e.currentTarget.value.trim(); if (v !== cfg.name) save({ name: v }); }} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
-      </Setting>
       <Setting title="Automatic refresh" hint={`Hourly on the days and between the hours you choose (Mac time, ${cfg.timezone}). The first run each day also rebuilds the briefing.`}>
         <div className="flex flex-wrap items-center gap-3">
           <Seg label="Days" options={DAYS.map((d, i) => [i, d] as const)} isOn={(i) => wh.days.includes(i)} onPick={(i) => save({ work_hours: { ...wh, days: wh.days.includes(i) ? wh.days.filter((x) => x !== i) : [...wh.days, i] } })} />
           <span className="t-body flex items-center gap-2 text-muted-foreground">from {hour(wh.start, (v) => save({ work_hours: { ...wh, start: v } }), 'From')} to {hour(wh.end, (v) => save({ work_hours: { ...wh, end: v } }), 'To')}</span>
         </div>
       </Setting>
-      <Setting title="Reader model" hint="Used by the hourly readers. Haiku is fastest and lightest on your plan; Opus reads most carefully.">
-        <Seg label="Reader model" options={[['haiku', 'Haiku'], ['sonnet', 'Sonnet'], ['opus', 'Opus']] as const} isOn={(m) => cfg.models.worker === m} onPick={(m) => save({ models: { ...cfg.models, worker: m } })} />
+      {([['worker', 'Reader model', 'Used by the hourly readers. Haiku is fastest and lightest on your plan; Opus reads most carefully.'],
+        ['recap', 'Briefing model', 'Used once a morning and when you rebuild the briefing. Opus is closest to your Claude chat recap.'],
+        ['chat', 'Ask model', 'Answers in Ask (⌘K) and the actions on an item: reply drafts, explanations, todos.'],
+        ['prep', 'Meeting model', 'Meeting prep, meeting notes from a transcript, and checking a todo.']] as const).map(([k, title, hint]) => (
+        <Setting key={k} title={title} hint={hint}>
+          <Seg label={title} options={MODEL_OPTS} isOn={(m) => cfg.models[k] === m} onPick={(m) => save({ models: { ...cfg.models, [k]: m } })} />
+        </Setting>
+      ))}
+    </>
+  );
+}
+
+// Text field saved when it loses focus (or on Enter).
+const TextField = ({ value, max, placeholder, label, onSave }: { value: string; max: number; placeholder: string; label: string; onSave: (v: string) => void }) => (
+  <Input key={value} defaultValue={value} maxLength={max} placeholder={placeholder} aria-label={label} className="max-w-md"
+    onBlur={(e) => { const v = e.currentTarget.value.trim(); if (v !== value) onSave(v); }} onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()} />
+);
+const ZONES = Intl.supportedValuesOf('timeZone');
+function Profile({ cfg, save }: { cfg: Cfg; save: (p: Partial<Cfg>) => void }) {
+  return (
+    <>
+      <Setting title="Your name" hint="Used in the greeting, and so Homi knows which messages mention you.">
+        <TextField value={cfg.name} max={60} placeholder="e.g. Alex Morgan" label="Your name" onSave={(name) => save({ name })} />
       </Setting>
-      <Setting title="Briefing model" hint="Used once a morning and when you rebuild the briefing. Opus is closest to your Claude chat recap.">
-        <Seg label="Briefing model" options={[['sonnet', 'Sonnet'], ['opus', 'Opus']] as const} isOn={(m) => (cfg.models.recap || 'opus') === m} onPick={(m) => save({ models: { ...cfg.models, recap: m } })} />
+      <Setting title="Your role" hint="Told to Homi on every run, so it judges what matters the way someone in your job would.">
+        <TextField value={cfg.role} max={120} placeholder="e.g. Engineering manager for the payments team" label="Your role" onSave={(role) => save({ role })} />
+      </Setting>
+      <Setting title="Time zone" hint="For your work hours, the briefing window and times in the briefing.">
+        <Select value={cfg.timezone} onValueChange={(timezone) => save({ timezone })}>
+          <SelectTrigger size="sm" className="w-64" aria-label="Time zone"><SelectValue /></SelectTrigger>
+          <SelectContent className="max-h-72">{(ZONES.includes(cfg.timezone) ? ZONES : [cfg.timezone, ...ZONES]).map((z) => <SelectItem key={z} value={z}>{z.replace(/_/g, ' ')}</SelectItem>)}</SelectContent>
+        </Select>
+      </Setting>
+      <Setting title="Briefing voice" hint="The voice that reads your spoken briefing. Made on this Mac; nothing leaves it.">
+        <Seg label="Briefing voice" options={cfg.voices.map((v) => [v, VOICE_NAME[v] || v] as const)} isOn={(v) => cfg.voice === v} onPick={(voice) => save({ voice })} />
       </Setting>
     </>
   );
@@ -222,14 +254,14 @@ function Panes({ pane }: { pane: Pane }) {
   if (pane === 'instructions') return (
     <>
       <TextSetting title="What Homi should remember" path="/instructions" rows={6} okText="Saved. Homi uses it from the next refresh."
-        hint="Standing instructions read on every refresh, briefing and chat. You can also say “remember that…” in Ask."
+        hint="Standing instructions read on every refresh, briefing and chat. Homi starts you with a few defaults; change them to fit you. You can also say “remember that…” in Ask."
         placeholder={'- Alice is my manager; anything from her is urgent\n- Ignore Drive comments on old decks\n- Never bother me about #random'} />
       <TextSetting title="Briefing prompt" path="/recap-prompt" rows={12} okText="Saved. Used from the next briefing."
-        hint="Your own recap prompt. The briefing uses it word for word; Homi only adds the time window, the sources and the layout." />
+        hint={<>How Homi should think when it writes your briefing. It is used word for word; Homi only adds the time window, the sources and the layout. For an engineering-heavy example, see <a className="underline" href="https://github.com/somnathX/homi/blob/main/docs/prompts/engineering-leader.md" target="_blank" rel="noreferrer">engineering-leader.md</a>.</>} />
     </>
   );
   if (!cfg) return <p className="working"><Spinner />Loading…</p>;
-  return pane === 'sources' ? <Sources cfg={cfg} save={save} /> : <Schedule cfg={cfg} save={save} />;
+  return pane === 'sources' ? <Sources cfg={cfg} save={save} /> : pane === 'profile' ? <Profile cfg={cfg} save={save} /> : <Schedule cfg={cfg} save={save} />;
 }
 
 export function Settings() {

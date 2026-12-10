@@ -1,5 +1,5 @@
 // Voice brief: the speaker button plays the current briefing read aloud. The briefing run writes a fresh spoken script
-// (`spoken`) and the helper turns it into audio with Kokoro's "George" voice on this Mac (helper/voice.js), so nothing
+// (`spoken`) and the helper turns it into audio with Kokoro on this Mac, in the voice picked in Settings (helper/voice.js), so nothing
 // leaves the machine. The audio is usually ready before you click; if not, the helper makes it (about 10 seconds).
 // Captions: while it plays, the script shows at the bottom of the page one sentence at a time. Kokoro gives no word
 // timings, so each sentence gets a share of the audio's length by its number of characters.

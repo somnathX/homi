@@ -6,9 +6,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const crypto = require('node:crypto');
 const os = require('node:os');
-const { setUserName, readClosed, activity, readActivity, writeAtomic, SOURCES, setUsageDir, readUsage, readRuns, createEngine, readInstructions, writeInstructions, INSTR_MAX, readRecapPrompt, writeRecapPrompt, RECAP_MAX } = require('./engine.js');
+const { setUserName, resetRecapPrompt, resetInstructions, readClosed, activity, readActivity, writeAtomic, SOURCES, setUsageDir, readUsage, readRuns, createEngine, readInstructions, writeInstructions, INSTR_MAX, readRecapPrompt, writeRecapPrompt, RECAP_MAX } = require('./engine.js');
 const { createAssistant, applyTodoOp, setTop3 } = require('./assistant.js');
-const { voiceFile } = require('./voice.js');
+const { voiceFile, VOICES } = require('./voice.js');
 
 const VERSION = require('../package.json').version;
 const EXT_ORIGIN = 'chrome-extension://jpfofkfiihecpnjijcgfmcpamfmlnmlg'; // fixed by "key" in manifest.json
@@ -32,10 +32,12 @@ function loadConfig() {
     port: cfg.port || 4848,
     allowed_origins: cfg.allowed_origins || [EXT_ORIGIN],
     name: cfg.name ?? defaultName(),
+    role: cfg.role ?? '',
     timezone: cfg.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone,
     work_hours: cfg.work_hours || { days: [1, 2, 3, 4, 5], start: 8, end: 19 },
     watched_channels: cfg.watched_channels || [],
     models: cfg.models || {},
+    voice: cfg.voice || VOICES[0],
   };
   if (JSON.stringify(full) !== JSON.stringify(cfg)) writeJSON(CONFIG, full);
   return full;
@@ -111,7 +113,7 @@ function handler(cfg, engine, assistant) {
     if (origin) {
       res.setHeader('Access-Control-Allow-Origin', origin);
       res.setHeader('Access-Control-Allow-Headers', 'Authorization, Content-Type');
-      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT');
+      res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE');
       res.setHeader('Vary', 'Origin');
     }
     if (req.method === 'OPTIONS') return send(res, 204);
@@ -132,7 +134,7 @@ function handler(cfg, engine, assistant) {
     if (req.method === 'GET' && url.pathname === '/voice') {
       const rc = readJSON(MEMORY, null)?.recap;
       if (!rc) return send(res, 404, { error: 'No briefing yet' });
-      return void voiceFile(DIR, rc).then((f) => {
+      return void voiceFile(DIR, rc, cfg.voice).then((f) => {
         const buf = fs.readFileSync(f);
         res.writeHead(200, { 'Content-Type': 'audio/wav', 'Content-Length': buf.length, 'Cache-Control': 'no-store' });
         res.end(buf);
@@ -175,11 +177,13 @@ function handler(cfg, engine, assistant) {
       if (typeof b?.text !== 'string' || !b.text.trim() || b.text.length > RECAP_MAX) return send(res, 400, { error: `text must be 1–${RECAP_MAX} characters` });
       writeRecapPrompt(DIR, b.text); send(res, 200, { text: readRecapPrompt(DIR), max: RECAP_MAX });
     }).catch(fail);
+    if (req.method === 'DELETE' && url.pathname === '/recap-prompt') { resetRecapPrompt(DIR); return send(res, 200, { text: readRecapPrompt(DIR), max: RECAP_MAX }); }
     if (req.method === 'GET' && url.pathname === '/instructions') return send(res, 200, { text: readInstructions(DIR), max: INSTR_MAX });
     if (req.method === 'PUT' && url.pathname === '/instructions') return readBody(req).then((b) => {
       if (typeof b?.text !== 'string' || b.text.length > INSTR_MAX) return send(res, 400, { error: `text must be a string up to ${INSTR_MAX} characters` });
       writeInstructions(DIR, b.text); send(res, 200, { text: readInstructions(DIR), max: INSTR_MAX });
     }).catch(fail);
+    if (req.method === 'DELETE' && url.pathname === '/instructions') { resetInstructions(DIR); return send(res, 200, { text: readInstructions(DIR), max: INSTR_MAX }); }
     // Long Claude work runs as a background job (recorded in memory.jobs): the request returns 202 at once and the
     // page follows the job, so a refresh or a closed tab never loses it.
     const job = (key, info, fn) => {
@@ -269,7 +273,9 @@ function handler(cfg, engine, assistant) {
 }
 
 // Settings the tab may read and change. The token and allowed origins are never exposed or editable over HTTP.
-const publicConfig = ({ name, watched_channels, work_hours, models, timezone }) => ({ name, watched_channels, work_hours, models: { worker: 'sonnet', combine: 'sonnet', recap: 'opus', ...models }, timezone });
+const publicConfig = ({ name, role, watched_channels, work_hours, models, timezone, voice }) => ({ name, role, watched_channels, work_hours, models: { ...MODEL_DEFAULTS, ...models }, timezone, voice, voices: VOICES });
+// What each job uses unless you pick another model in Settings (engine.js and assistant.js fall back to the same).
+const MODEL_DEFAULTS = { worker: 'sonnet', combine: 'sonnet', recap: 'opus', prep: 'sonnet', chat: 'sonnet' };
 const MODELS = ['haiku', 'sonnet', 'opus'];
 function applyConfig(cfg, b) {
   if (!b || typeof b !== 'object') return 'expected an object';
@@ -284,14 +290,23 @@ function applyConfig(cfg, b) {
     if (!Number.isInteger(start) || !Number.isInteger(end) || start < 0 || end > 23 || start > end) return 'work_hours start/end must be hours 0–23, start ≤ end';
     cfg.work_hours = { days: [...new Set(days)].sort(), start, end };
   }
-  if ('name' in b) {
-    const n = String(b.name ?? '').replace(/\s+/g, ' ').trim();
-    if (n.length > 60) return 'name must be at most 60 characters';
-    cfg.name = n; setUserName(n);
+  for (const [k, max] of [['name', 60], ['role', 120]]) if (k in b) {
+    const v = String(b[k] ?? '').replace(/\s+/g, ' ').trim();
+    if (v.length > max) return `${k} must be at most ${max} characters`;
+    cfg[k] = v;
+  }
+  if ('name' in b || 'role' in b) setUserName(cfg.name, cfg.role);
+  if ('timezone' in b) {
+    try { new Intl.DateTimeFormat('en', { timeZone: b.timezone }); } catch { return 'timezone must be an IANA name such as Europe/London'; }
+    cfg.timezone = b.timezone;
+  }
+  if ('voice' in b) {
+    if (!VOICES.includes(b.voice)) return `voice must be one of ${VOICES.join(', ')}`;
+    cfg.voice = b.voice;
   }
   if ('models' in b) {
     const m = b.models || {};
-    if (![m.worker, m.combine, m.recap, m.prep].every((x) => x === undefined || MODELS.includes(x))) return `models must be one of ${MODELS.join(', ')}`;
+    if (![m.worker, m.combine, m.recap, m.prep, m.chat].every((x) => x === undefined || MODELS.includes(x))) return `models must be one of ${MODELS.join(', ')}`;
     cfg.models = { ...cfg.models, ...m };
   }
   return null;
@@ -322,7 +337,7 @@ function send(res, code, body) {
 if (require.main === module) {
   const cfg = loadConfig();
   setUsageDir(DIR);
-  setUserName(cfg.name);
+  setUserName(cfg.name, cfg.role);
   // Backstop: a stray rejection is logged instead of killing the helper (and every running job with it).
   process.on('unhandledRejection', (e) => console.error(new Date().toISOString(), 'unhandled rejection:', e?.stack || e));
   if (process.argv[2] === 'token') { console.log(cfg.token); process.exit(0); }
