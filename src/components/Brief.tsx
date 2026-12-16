@@ -265,7 +265,7 @@ function Needs({ r, linear, old, now, skip, folded, setFolded }: { r: Recap; lin
             !shut && 
             <Entry key={i} wide open={isOpen(i)} className={cn(group && 'border-t-0', group && !isOpen(i) && 'py-1.5', group && !isOpen(i) && all[k + 1]?.[0] !== who && 'pb-3')} lead={<SourceOrDone src={w.source} done={isDone(r, 'waiting', i)}><DoneBox r={r} section="waiting" index={i} label={w.ask} old={old} /></SourceOrDone>}
               plan={asTodo(w)} planRef={askId(r, 'waiting', i)}
-              marks={<><DueMark item={items.find((x) => x.id === w.item_id)} /><Updated r={r} section="waiting" index={i} />{!old && <LinkedMark id={`w${i}`} n={links.get(`w${i}`)} />}</>}
+              marks={<>{n > 1 && <span className="num">{w.when}</span>}<DueMark item={items.find((x) => x.id === w.item_id)} /><Updated r={r} section="waiting" index={i} />{!old && <LinkedMark id={`w${i}`} n={links.get(`w${i}`)} />}</>}
               thread={old ? null : <>{full === i && !w.item_id && <AskDetail w={w} i={i} r={r} linear={linear} />}<Thread section="waiting" index={i} r={r} linear={linear} open={ask === i || (full === i && !w.item_id)} close={closeAsk} /><ItemDetail id={w.item_id} /></>}
               chat={old ? null : <ChatBtn r={r} section="waiting" index={i} on={ask === i} toggle={() => toggleAsk(i)} />}
               actions={w.item_id
@@ -274,7 +274,7 @@ function Needs({ r, linear, old, now, skip, folded, setFolded }: { r: Recap; lin
               {!group && <p className="entry-title"><span className="truncate">{w.who}</span><span className="entry-meta">{w.when}</span></p>}
               {/* One short line (the recap's todo title); click it for the full ask. Older recaps without a title show the ask, two lines at most. */}
               <button className={cn('entry-text block w-full text-left', isDone(r, 'waiting', i) && 'text-faint line-through', !w.todo && !wide(i) && 'line-clamp-2')} onClick={(e) => { if (!(e.target as Element).closest('a')) w.item_id && !old ? toggleOpen(w.item_id) : toggleFull(i); }} aria-expanded={wide(i)}>
-                <Linked text={w.todo || w.ask} linear={linear} />{n > 1 && <span className="t-small num ml-2 text-faint">{w.when}</span>}
+                <Linked text={w.todo || w.ask} linear={linear} />
               </button>
               {wide(i) && w.todo && w.item_id && <p className="t-small mt-1 text-muted-foreground"><Linked text={w.ask} linear={linear} /></p>}
             </Entry>,

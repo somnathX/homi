@@ -110,7 +110,6 @@ export function Row({ item, compact }: { item: Item; compact?: boolean }) {
         <span className="entry-lead"><Logo src={item.source} className="size-[18px]" /></span>
         {compact && !open ? (
           <span className="entry-body flex min-w-0 items-baseline gap-2" data-tip={item.where || undefined}>
-            {item.urgent && <span className="tag self-center" data-tone="danger">Urgent</span>}
             <span className="t-body flex-none font-semibold text-foreground">{item.who}</span>
             {/* Where it happened, named: the channel, DM, email subject or doc. */}
             {item.where && item.where.split(' / ')[0] !== item.who && <span className="t-small max-w-[35%] flex-none truncate text-muted-foreground" data-tip={item.where}>{item.where.split(' / ')[0]}</span>}
@@ -120,7 +119,6 @@ export function Row({ item, compact }: { item: Item; compact?: boolean }) {
           <span className="entry-title">
             <span className="whitespace-nowrap">{item.who}</span>
             <span className="entry-meta flex-1 truncate">{item.where}</span>
-            {item.urgent && <span className="tag self-center" data-tone="danger">Urgent</span>}
           </span>
           <span className={cn('entry-text mt-0.5 block', !open && 'truncate')}>
             {kind && <span className="mr-2 text-muted-foreground">{kind[1] && <span className={cn('dot mr-1.5 translate-y-[-2px]', kind[1])} />}{kind[0]}</span>}
@@ -129,7 +127,8 @@ export function Row({ item, compact }: { item: Item; compact?: boolean }) {
         </span>}
         <span className="entry-meta gap-3 pt-px whitespace-nowrap">
           {!!item.comments?.length && <span className="flex items-center gap-1" aria-label={`${item.comments.length} comments`}><ChatCircle weight="fill" className="size-3.5" />{item.comments.length}</span>}
-          {item.due && <span className={cn(item.urgent && 'font-medium text-danger-ink')}>{item.due}</span>}
+          {/* Urgent and the deadline sit together in this right-hand column, so every row lines them up in the same place. */}
+          {(item.urgent || item.due) && <span className={cn('flex items-center gap-1.5', item.urgent && 'font-medium text-danger-ink')}>{item.urgent && <span className="dot bg-destructive" />}{[item.urgent && 'Urgent', item.due].filter(Boolean).join(' · ')}</span>}
           <span className="w-7 text-right">{item.age}</span>
           {!compact && !open && <span className="font-medium text-subtle">{item.source === 'calendar' && item.category === 'waiting' ? 'RSVP' : 'Reply'}</span>}
           <CaretRight className={cn('size-3.5 text-faint transition-transform', open && 'rotate-90')} weight="bold" />
