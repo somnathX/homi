@@ -159,10 +159,10 @@ export function WaitingList({ title, joined }: { title?: string; joined?: boolea
 }
 
 // Source filter for Updates, at the right end of the Brief's tab row: one logo per source that has an update.
-export function SourceFilter() {
+export function SourceFilter({ className }: { className?: string }) {
   const items = useHomi((s) => s.M.items), on = useHomi((s) => s.source);
   return (
-    <div className="ml-auto flex items-center gap-0.5 pb-1" role="group" aria-label="Filter by source">
+    <div className={cn('ml-auto flex items-center gap-0.5 pb-1', className)} role="group" aria-label="Filter by source">
       {SOURCES.map((src) => {
         const n = items.filter((i) => i.category !== 'waiting' && i.source === src).length;
         if (!n && on !== src) return null;

@@ -167,7 +167,7 @@
 
   /* underline tabs: <div class="tabs"><button class="tab" aria-selected>…</button></div> */
   .tabs { @apply flex gap-6 border-b; }
-  .tab { @apply t-body -mb-px flex items-baseline gap-1.5 border-b-2 border-transparent pb-2.5 font-medium text-muted-foreground transition-colors hover:text-foreground; }
+  .tab { @apply t-body -mb-px flex items-baseline gap-1.5 whitespace-nowrap border-b-2 border-transparent pb-2.5 font-medium text-muted-foreground transition-colors hover:text-foreground; }
   .tab[aria-selected="true"] { @apply border-foreground text-foreground; }
   .tab-count { @apply t-meta num font-normal text-muted-foreground; }
 
