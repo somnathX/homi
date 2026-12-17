@@ -458,12 +458,13 @@ export function Brief() {
         )}
         {(
           <div className="tabs mt-3 items-center">
-            <div role="tablist" className="flex gap-6">
+            <div role="tablist" className="flex gap-6 max-[1200px]:gap-4">
               {tabs.map(([id, label, n]) => (
                 <button key={id} role="tab" aria-selected={view === id} className="tab" onClick={() => setMain(id)}>{label}{id === 'needs' && n > 0 ? <span className="tag num self-center px-1.5" data-tone="brand">{n}</span> : <span className="tab-count">{n}</span>}</button>
               ))}
             </div>
-            {view === 'updates' && <SourceFilter />}
+            {/* The source filter shares the tab row only where it fits; narrower, it gets its own line under the tabs. */}
+            {view === 'updates' && <SourceFilter className="max-[1360px]:hidden" />}
             {view === 'needs' && people.length > 0 && (
               <IconBtn label={allShut ? 'Expand all' : 'Collapse all'} className="ml-auto mb-1 text-muted-foreground" onClick={() => setFolded(allShut ? [] : people)}>
                 {allShut ? <ArrowsOutLineVertical /> : <ArrowsInLineVertical />}
@@ -475,6 +476,7 @@ export function Brief() {
       {view === 'links' ? <div role="tabpanel" className="card mt-3 flex min-h-0 flex-1 flex-col"><Connections /></div> : (
         /* -mx-2 px-3: room for an opened row's raised card (-mx-3) without a sideways scrollbar; rows stay where px-1 put them. */
         <div role="tabpanel" className="card-body -mx-2 px-3">
+          {view === 'updates' && <SourceFilter className="mt-2 -mb-1 justify-end min-[1361px]:hidden" />}
           {view === 'updates' ? <Updates /> : !r ? (uncovered(M).length ? <WaitingList /> : <Empty title="Nobody is waiting on you." />) : view === 'needs' ? <Needs r={r} linear={linear} old={old} skip={nowAsks} folded={folded} setFolded={setFolded} /> : <Streams r={r} linear={linear} old={old} />}
           <ClosedSection sections={view === 'needs' ? NEEDS_CLOSED : view === 'streams' ? STREAMS_CLOSED : UPDATES_CLOSED} />
           {M.wrapup && view !== 'updates' && (
