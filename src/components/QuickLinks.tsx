@@ -1,7 +1,7 @@
 // Quick links in the top bar: your own bookmarks as icon-only tiles (name on hover), each opening in a new tab (staging, the client's Jira, the GitLab group…).
-// Stored in this browser (localStorage); the helper never sees them. + comes first; links that don't fit wrap onto a hidden second line (never half cut off), and the + list opens them all.
+// Drag a link by its handle (or focus the handle and press ↑/↓) to change the order. Stored in this browser (localStorage); the helper never sees them. + comes first; links that don't fit wrap onto a hidden second line (never half cut off), and the + list opens them all.
 import { useState } from 'react';
-import { PencilSimple, Plus, X } from '@phosphor-icons/react';
+import { DotsSixVertical, PencilSimple, Plus, X } from '@phosphor-icons/react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { hostLabel, LINK_LOGO } from '@/components/bits';
@@ -24,6 +24,7 @@ function Icon({ l, big = false }: { l: QL; big?: boolean }) {
 
 export function QuickLinks() {
   const [links, setLinks] = useState(load), [name, setName] = useState(''), [url, setUrl] = useState(''), [edit, setEdit] = useState<number | null>(null);
+  const [drag, setDrag] = useState<number | null>(null), [over, setOver] = useState<number | null>(null);
   const save = (next: QL[]) => { setLinks(next); try { localStorage.setItem(KEY, JSON.stringify(next)); } catch { /* private window: keep for this tab */ } };
   const add = () => {
     const u = /^[a-z]+:\/\//i.test(url.trim()) ? url.trim() : `https://${url.trim()}`;
@@ -33,6 +34,12 @@ export function QuickLinks() {
   };
   const reset = () => { setName(''); setUrl(''); setEdit(null); };
   const startEdit = (i: number) => { setEdit(i); setName(links[i].name); setUrl(links[i].url); };
+  // Move link `from` to position `to`; the link being edited keeps its edit state.
+  const move = (from: number, to: number) => {
+    if (from === to || to < 0 || to >= links.length) return;
+    const next = [...links]; next.splice(to, 0, next.splice(from, 1)[0]); save(next);
+    if (edit !== null) setEdit(next.indexOf(links[edit]));
+  };
   return (
     <nav aria-label="Quick links" className="flex h-8 min-w-0 flex-wrap items-center gap-0.5 overflow-hidden border-l pl-2.5 max-[900px]:hidden">
       <Popover onOpenChange={(o) => { if (!o) reset(); }}>
@@ -46,7 +53,14 @@ export function QuickLinks() {
           {links.length > 0 && (
             <ul className="mt-2 space-y-0.5">
               {links.map((l, i) => (
-                <li key={l.url} className={cn('flex items-center gap-1 rounded-md py-1 pr-0.5 pl-1.5 hover:bg-accent', edit === i && 'bg-accent')}>
+                <li key={l.url} draggable onDragStart={(e) => { setDrag(i); e.dataTransfer.effectAllowed = 'move'; }} onDragEnd={() => { setDrag(null); setOver(null); }}
+                  onDragOver={(e) => { if (drag === null) return; e.preventDefault(); setOver(i); }} onDrop={(e) => { e.preventDefault(); if (drag !== null) move(drag, i); setDrag(null); setOver(null); }}
+                  className={cn('group/ql flex items-center gap-1 rounded-md py-1 pr-0.5 pl-0.5 hover:bg-accent', edit === i && 'bg-accent', drag === i && 'opacity-40',
+                    over === i && drag !== null && drag !== i && (drag < i ? 'shadow-[inset_0_-2px_0_var(--color-primary)]' : 'shadow-[inset_0_2px_0_var(--color-primary)]'))}>
+                  <button type="button" aria-label={`Move ${l.name}. Use the up and down arrow keys.`} data-tip="Drag to reorder"
+                    onKeyDown={(e) => { const to = e.key === 'ArrowUp' ? i - 1 : e.key === 'ArrowDown' ? i + 1 : null; if (to === null) return; e.preventDefault(); move(i, to);
+                      requestAnimationFrame(() => (document.querySelectorAll<HTMLButtonElement>('[data-ql-handle]')[to] ?? null)?.focus()); }}
+                    data-ql-handle className="grid h-6 w-4 flex-none cursor-grab place-items-center rounded text-faint opacity-0 group-hover/ql:opacity-100 focus-visible:opacity-100 active:cursor-grabbing"><DotsSixVertical weight="bold" className="size-3.5" /></button>
                   <a href={l.url} target="_blank" rel="noopener noreferrer" className="flex min-w-0 flex-1 items-center gap-2.5 hover:underline"><Icon l={l} /><span className="t-body min-w-0 truncate">{l.name}</span></a>
                   <span className="t-meta mx-1.5 max-w-[110px] truncate text-faint">{host(l.url)}</span>
                   <Button variant="ghost" size="icon-xs" aria-label={`Edit ${l.name}`} data-tip="Edit" onClick={() => startEdit(i)}><PencilSimple /></Button>
