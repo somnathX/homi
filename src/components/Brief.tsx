@@ -390,6 +390,7 @@ export function Brief() {
   const view: MainView = r || saved !== 'streams' ? saved : 'needs', links = useLinked();
   const nowAsks = r && !old ? rightNow(r, M.items) : [];
   // People folded in Waiting on you; the tab row's Collapse all / Expand all sets them all at once.
+  const [nowShut, setNowShut] = useState(() => store.get('homi-now-shut', false));
   const [folded, setFolded] = useState<string[]>([]), people = r ? [...new Set(r.waiting_on_you.filter((_, i) => !nowAsks.includes(i)).map((w) => w.who))] : [];
   const allShut = people.length > 0 && people.every((p) => folded.includes(p));
   const tabs: [MainView, string, number][] = [['needs', 'Waiting on you', (r?.waiting_on_you.length ?? 0) - nowAsks.length + extraWaiting], ...(r ? [['streams', 'Your work', r.where_we_are.length]] as [MainView, string, number][] : []), ['updates', 'For your information', nUpdates], ['links', 'Related', links.size]];
@@ -452,8 +453,16 @@ export function Brief() {
         ) : null}
         {nowAsks.length > 0 && r && (
           <section aria-label="Right now" className="mt-4">
-            <h2 className="label flex items-center gap-2">Right now<span className="tab-count">{nowAsks.length}</span></h2>
-            <div className="px-1"><Needs r={r} linear={linear} old={old} now={nowAsks} /></div>
+            {/* Collapsible, remembered in this browser; folded, it still names who is waiting. */}
+            <h2 className="label">
+              <button type="button" aria-expanded={!nowShut} onClick={() => { setNowShut(!nowShut); store.set('homi-now-shut', !nowShut); }}
+                className="-ml-1 flex max-w-full min-w-0 items-center gap-2 rounded px-1 hover:text-foreground">
+                <CaretRight weight="bold" className={cn('size-3 flex-none text-faint transition-transform', !nowShut && 'rotate-90')} />
+                Right now<span className="tab-count">{nowAsks.length}</span>
+                {nowShut && <span className="t-small min-w-0 truncate font-normal normal-case tracking-normal text-muted-foreground">{[...new Set(nowAsks.map((i) => r.waiting_on_you[i].who))].join(', ')}</span>}
+              </button>
+            </h2>
+            {!nowShut && <div className="px-1"><Needs r={r} linear={linear} old={old} now={nowAsks} /></div>}
           </section>
         )}
         {(
